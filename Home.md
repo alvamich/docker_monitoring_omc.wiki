@@ -8,6 +8,6 @@ So lets start from scratch, with Docker on OL7, yes, will we work with Oracle on
 ### Install Docker in Oracle Linux 7 in OCI
 
 After creation of compute instance, this is what i got:
-`cat /etc/oracle-releaseOracle Linux 
-Server release 7.8
-`
+>cat /etc/oracle-release
+>>Oracle Linux Server release 7.8
+
