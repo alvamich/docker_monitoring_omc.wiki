@@ -1,1 +1,1 @@
-Installing Cloud Agent 
+Installing Cloud Agent for Infrastructure Monitoring
