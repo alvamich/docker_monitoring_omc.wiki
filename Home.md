@@ -33,5 +33,18 @@ So lets start from scratch, with Docker on OL7, yes, will we work with Oracle on
  
 > `sudo docker info`
 
+### Deployment of cloud agent 
+1. Make sure of the prerequisites to install the linux cloud agent 
+   [Prerequisites Installing Agents](https://docs.oracle.com/en/cloud/paas/management-cloud/emaig/generic-prerequisites-deploying-oracle-management-cloud-agents.html)
+
+2. Download Agent
+   From OMC > Administration > Agent > Download Agents > Linux Cloud Agent  
+   copy the agent to your linux VM
+
+3.  Installing the agent
+ 
+ 
+
+
 
 
