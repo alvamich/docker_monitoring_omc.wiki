@@ -142,8 +142,10 @@ Reboot the system and check that your agent is back running also you can check i
    Now you should be able to see in _OMC > Monitoring_ the two new entities, linux host and cloud agent.  
 2. Enable log collection for linux host from selected sources.
    In _OMC > Administration > Log Admin > Entities > New Association > Linux Host >_ select the logs you want to collect for OMC. 
-   After the process there is a warning message indicating _"file not found"_ meaning the "opc" user is not able to read the log path.  
-   It need recursive access to _/var/log_ , you can grant permision to the _agent user_ in my case opc to read the _/var/log_ or in my case this 
-   solution 
-   worked.  
+   After the process there is a warning message indicating _"file not found"_ meaning the _"opc"_ user is not able to read the log path.  
+   It need recursive access to _/var/log_ , you can grant permision to the _agent user_ in my case _opc_ to read the _/var/log_ . If it comply with your security policy, this can be a workarroud solution.  
    `sudo setfacl -R -m u:opc:rX log` -R(recursive) -m(grant access) r(read) X(listing)
+
+### Administration task Adding Container Entity for Infrastructure Monitoring
+
+
