@@ -41,10 +41,60 @@ So lets start from scratch, with Docker on OL7, yes, will we work with Oracle on
    From OMC > Administration > Agent > Download Agents > Linux Cloud Agent  
    copy the agent to your linux VM
 
-3.  Installing the agent
+3.  Unzip downloaded agent  
+    unzip  
+    `unzip cloudagent_linux.x64_1.51.0.zip -d /home/opc/cloud_agent`
  
- 
+4.  Editing the response file (agent.rsp) located in the unzip folder.
+    Edit the response file with the information to connect with OMC - Information needed are Registration Key - Tenant_Name - OMC URL. Get the 
+    connection details from the download agent page and in the registration key area.  
+    
+``` Registration Parameters 
 
+TENANT_NAME=XXXXXXX
 
+AGENT_REGISTRATION_KEY=XXXXXXXXXXX
 
+AGENT_BASE_DIRECTORY=
 
+Communication Parameters 
+
+OMC_URL=  https://omc-XXXXXXXXX.api.omc.ocp.oraclecloud.com/
+
+GATEWAY_HOST=
+```  
+5. Installing Cloud Agent
+   `./AgentInstall.sh`
+
+6. Checking Agent Status
+   In the install folder /home/opc/cloud_agent/omcagent/agent_inst/bin 
+   Execute the command  
+
+    `./omcli status agent`  
+
+   
+```   Oracle Management Cloud Agent
+Copyright (c) 1996, 2020 Oracle Corporation.  All rights reserved.
+---------------------------------------------------------------
+Version                : 1.51.0
+State Home             : /home/opc/cloud_agent/omcagent/agent_inst
+Log Directory          : /home/opc/cloud_agent/omcagent/agent_inst/sysman/log
+Binaries Location      : /home/opc/cloud_agent/omcagent/core/1.51.0
+Process ID             : 22004
+Parent Process ID      : 21945
+URL                    : https://XXXXX.subnet.vcn.oraclevcn.com:4459/emd/main/
+Started at             : 2020-10-18 16:49:01
+Started by user        : opc
+Operating System       : Linux version 4.14.35-2025.401.4.el7uek.x86_64 (amd64)
+Data Collector enabled : false
+Sender Status              : FUNCTIONAL
+Gateway Upload Status      : FUNCTIONAL
+Last successful upload     : 2020-10-18 16:55:18
+Last attempted upload      : 2020-10-18 16:55:17
+Pending Files (MB)         : 0.01
+Pending Files              : 9
+Backoff Expiration         : (none)
+Dispatched Work Encryption : ENABLED
+
+---------------------------------------------------------------
+```Agent is Running and Ready```
