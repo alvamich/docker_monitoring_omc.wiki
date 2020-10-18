@@ -97,4 +97,7 @@ Backoff Expiration         : (none)
 Dispatched Work Encryption : ENABLED
 
 ---------------------------------------------------------------
-```Agent is Running and Ready```
+Agent is Running and Ready
+```  
+
+7.  Creating a script so that the agent start at startup. 
