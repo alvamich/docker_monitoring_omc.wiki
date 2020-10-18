@@ -63,7 +63,8 @@ OMC_URL=  https://omc-XXXXXXXXX.api.omc.ocp.oraclecloud.com/
 
 GATEWAY_HOST=
 ```  
-5. Installing Cloud Agent
+5. Installing Cloud Agent  
+
    `./AgentInstall.sh`
 
 6. Checking Agent Status
@@ -100,9 +101,9 @@ Dispatched Work Encryption : ENABLED
 Agent is Running and Ready
 ```  
 
-7.  Creating a script so that the agent start at startup.
+7.  Creating a script so that the agent automatically start at startup. (This is for systemd OS for init Linux systems you can find script example in oracle documentation [init startup script](https://docs.oracle.com/en/cloud/paas/management-cloud/emaig/configure-automatic-restart-cloud-agent.html).
 
-    create a omc service file in the path /etc/systemd/system/ with the following text. (adjust to your own agent install path)
+    create a omc service file in the path _/etc/systemd/system/_ with the following text. (adjust to your own agent install path)
 ```
     [Unit]
 Description=OMC_agent_service
@@ -123,4 +124,15 @@ RestartPreventExitStatus=1
 [Install]
 WantedBy=multi-user.target
 ```  
-text
+In _/etc/systemd/system/_ create omc_agent.service file with the text content above.  
+
+`sudo nano omc_agent.service`  
+
+Test your service and enable it.  
+`sudo systemctl start omc_agent.service`  
+`sudo systemctl status omc_agent.service`  
+`sudo systemctl enable omc_agent.service`  
+
+Reboot the system and check that your agent is back running also you can check in OMC > Administrator > Agent if the cloud agent is running.
+
+1. 
