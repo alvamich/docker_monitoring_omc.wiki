@@ -135,4 +135,15 @@ Test your service and enable it.
 
 Reboot the system and check that your agent is back running also you can check in OMC > Administrator > Agent if the cloud agent is running.
 
-1. 
+### Administration task to monitor the linux host  
+1. To start monitoring we need to enable the licence
+   In `OMC > Administration > Entity Configuration > Licensing`
+   check that the linux host and the agent are license to standart.
+   Now you should be able to see in _OMC > Monitoring_ the two new entities, linux host and cloud agent.  
+2. Enable log collection for linux host from selected sources.
+   In _OMC > Administration > Log Admin > Entities > New Association > Linux Host >_ select the logs you want to collect for OMC. 
+   After the process there is a warning message indicating _"file not found"_ meaning the "opc" user is not able to read the log path.  
+   It need recursive access to _/var/log_ , you can grant permision to the _agent user_ in my case opc to read the _/var/log_ or in my case this 
+   solution 
+   worked.  
+   `sudo setfacl -R -m u:opc:rX log` -R(recursive) -m(grant access) r(read) X(listing)
