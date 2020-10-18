@@ -1,5 +1,5 @@
 # Welcome to the docker monitoring with oracle managment cloud wiki!
-by Marcos Alvarado  
+Author: Marcos Alvarado  
 
 Octubre 2020
 ### Cloud Specialist Security and Manageability
@@ -67,7 +67,7 @@ GATEWAY_HOST=
    `./AgentInstall.sh`
 
 6. Checking Agent Status
-   In the install folder /home/opc/cloud_agent/omcagent/agent_inst/bin 
+   In the install folder _/home/opc/cloud_agent/omcagent/agent_inst/bin _
    Execute the command  
 
     `./omcli status agent`  
@@ -100,4 +100,27 @@ Dispatched Work Encryption : ENABLED
 Agent is Running and Ready
 ```  
 
-7.  Creating a script so that the agent start at startup. 
+7.  Creating a script so that the agent start at startup.
+
+    create a omc service file in the path /etc/systemd/system/ with the following text. (adjust to your own agent install path)
+```
+    [Unit]
+Description=OMC_agent_service
+After=syslog.target network.target
+
+[Service]
+Type=forking
+ExecStart=/home/opc/cloud_agent/omcagent/agent_inst/bin/omcli start agent
+ExecStop=/home/opc/cloud_agent/omcagent/agent_inst/bin/omcli stop agent
+User=opc
+KillMode=control-group
+Environment=SYSTEMD_KILLMODE_WARNING=true
+SuccessExitStatus=143
+LimitNOFILE=5000
+Restart=always
+RestartPreventExitStatus=1
+
+[Install]
+WantedBy=multi-user.target
+```  
+text
