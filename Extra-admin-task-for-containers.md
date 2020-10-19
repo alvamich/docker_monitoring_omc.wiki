@@ -41,6 +41,9 @@ Configuring firewall
 `firewall-cmd --list-all `  
  
 Now we can go to the client side and test our connection with a VNC viewer app.  
+Write the ip address with the display identifier.  
+`myipaddress:1`
+
 
 
 
