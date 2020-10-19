@@ -135,7 +135,7 @@ Test your service and enable it.
 
 Reboot the system and check that your agent is back running also you can check in OMC > Administrator > Agent if the cloud agent is running.
 
-### Administration task to monitor the linux host  
+### Administration task: Monitor the linux host  
 1. To start monitoring we need to enable the licence
    In `OMC > Administration > Entity Configuration > Licensing`
    check that the linux host and the agent are license to standart.
@@ -147,6 +147,29 @@ Reboot the system and check that your agent is back running also you can check i
    `sudo setfacl -R -m u:opc:rX log` -R(recursive) -m(grant access) r(read) X(listing)  
      `sudo getfacl /var/log`
 
-### Administration task Adding Container Entity for Infrastructure Monitoring
+### Administration task: Adding Container Entity for Infrastructure Monitoring  
+1. Setting up Docker Container for monitor  
+   Create a connection to unix socket by creating a file in /etc/systemd/system/docker.service.d with the content below. In my case I needed to create the directory docker.service.d after system. and then created a file docker.conf in the directory docker.service.d.  
+There is conflicts if you want to apply this startup script in the daemon.json, the explanation can be found [Troubleshoot the daemon](https://docs.docker.com/config/daemon/#troubleshoot-conflicts-between-the-daemonjson-and-startup-scripts)  
+   
+```
+[Service]
+ExecStart=
+ExecStart=/usr/bin/dockerd -H tcp://0.0.0.0:2375
+```
+check that there is a new listening port 2375 - make sure you do not use a port that is being used.
+
+```
+sudo netstat -ltup
+Active Internet connections (only servers)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name
+tcp        0      0 localhost:39143         0.0.0.0:*               LISTEN      1584/containerd
+tcp6       0      0 [::]:2375               [::]:*                  LISTEN      27190/dockerd
+```  
+2.  Add Entity a Docker Engine entity in Oracle Managment Cloud  
+Use the UI but we can use a JSON file to add the docker engine also.  
+In OMC > Administration > Discovery > Add Entity
+ 
+
 
 
