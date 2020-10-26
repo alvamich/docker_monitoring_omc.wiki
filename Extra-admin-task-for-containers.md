@@ -42,7 +42,12 @@ Configuring firewall
  
 Now we can go to the client side and test our connection with a VNC viewer app.  
 Write the ip address with the display identifier.  
-`myipaddress:1`
+`myipaddress:1`  
+
+* Deploy a Web page from a Docker File  
+  
+
+
 
 
 
