@@ -104,7 +104,7 @@ Dispatched Work Encryption : ENABLED
 Agent is Running and Ready
 ```  
 
-7.  Creating a script so that the agent automatically start at startup. (This is for systemd OS for init Linux systems you can find script example in oracle documentation [init startup script](https://docs.oracle.com/en/cloud/paas/management-cloud/emaig/configure-automatic-restart-cloud-agent.html).
+7.  Creating a script so that the agent automatically start at startup. (This is for systemd OS, as for init Linux systems you can find script example in oracle documentation [init startup script](https://docs.oracle.com/en/cloud/paas/management-cloud/emaig/configure-automatic-restart-cloud-agent.html).
 
     create a omc service file in the path _/etc/systemd/system/_ with the following text. (adjust to your own agent install path)
 ```
