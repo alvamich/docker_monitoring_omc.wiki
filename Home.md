@@ -191,7 +191,9 @@ tcp6       0      0 [::]:2375               [::]:*                  LISTEN      
 Use the UI but we can use a JSON file to add the docker engine also.  
 In OMC > Administration > Discovery > Add Entity
 
-![](https://user-images.githubusercontent.com/4790863/96448094-2e930e00-1213-11eb-8a4d-9da90dfc2539.png)
+![](https://user-images.githubusercontent.com/4790863/96448094-2e930e00-1213-11eb-8a4d-9da90dfc2539.png)  
+
+![](https://user-images.githubusercontent.com/4790863/97289900-1e4ce580-1848-11eb-8d1b-8f1d0a23a56e.jpg)
  
 
 
