@@ -71,7 +71,7 @@ So lets start from scratch, with Docker on OL7, yes, the hands on will be Oracle
    `./AgentInstall.sh`
 
 6. Checking Agent Status
-   In the install folder _/home/opc/cloud_agent/omcagent/agent_inst/bin _
+   In the install folder _/home/opc/cloud_agent/omcagent/agent_inst/bin_
    Execute the command  
 
     `./omcli status agent`  
