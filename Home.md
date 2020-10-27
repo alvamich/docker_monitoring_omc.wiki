@@ -1,11 +1,12 @@
-# Welcome to the docker monitoring with oracle managment cloud wiki!
+# Monitor Docker with oracle managment cloud 
+
 Author: Marcos Alvarado  
 
 Octubre 2020
 ### Cloud Specialist Security and Manageability
 
-Oracle managment cloud, it is addressing the need to troubleshoot an incident in rapid time in an IT infrastructure, being able to monitor your performance from different perspectives, if you are a developer, a sys admin or maybe focus on IT governance, OMC could be just what you are looking for to address some specific need in your use case in complex heterogenous, hibrid enviroments.
-So lets start from scratch, with Docker on OL7, yes, will we work with Oracle on Oracle on Oracle!
+Oracle managment cloud, it is addressing the need to troubleshoot an incident in rapid time in an IT infrastructure, being able to monitor your performance from different perspectives, if you are a developer, a sys admin or maybe focus on IT governance, OMC could be just what you are looking for to address some specific needs in your use case dealing with complex heterogenous and hibrid enviroments.
+So lets start from scratch, with Docker on OL7, yes, the hands on will be Oracle on Oracle on Oracle!
 
 ### Setting up Oracle Linux 7 and Docker Engine
 1. Checking OS version
@@ -192,6 +193,8 @@ Use the UI but we can use a JSON file to add the docker engine also.
 In OMC > Administration > Discovery > Add Entity
 
 ![](https://user-images.githubusercontent.com/4790863/96448094-2e930e00-1213-11eb-8a4d-9da90dfc2539.png)  
+
+To start monitoring a new entity, you will need to assign the license. OMC > Adminitration > Entity configuration > Licensing
 
 ![](https://user-images.githubusercontent.com/4790863/97289900-1e4ce580-1848-11eb-8d1b-8f1d0a23a56e.jpg)
  
