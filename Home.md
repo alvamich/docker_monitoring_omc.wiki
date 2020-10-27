@@ -1,4 +1,4 @@
-# Monitor Docker with oracle managment cloud 
+# Monitor Docker with Oracle Managment Cloud 
 
 Author: Marcos Alvarado  
 
@@ -10,29 +10,29 @@ So lets start from scratch, with Docker on OL7, yes, the hands on will be Oracle
 
 ### Setting up Oracle Linux 7 and Docker Engine
 1. Checking OS version
-> After creation of compute instance, this is what i got:  
+   After creation of compute instance, this is what i got:  
 
-> `cat /etc/oracle-release`     
-> _Oracle Linux Server release 7.8_ 
+  `cat /etc/oracle-release`     
+  _Oracle Linux Server release 7.8_ 
 
 2. Update Oracle Linux
 
-> `sudo yum update`
+  `sudo yum update`
 
 3. Enable your repo. (docker-engine is the package we want to install as some other versions conflict with this one)  
 
-> `sudo yum-config-manager --enable ol7_addons`
+  `sudo yum-config-manager --enable ol7_addons`
 
 4. Install your docker container  
-> `sudo yum install docker-engine docker-cli`
+  `sudo yum install docker-engine docker-cli`
 
 5.  Start your docker and enable it to start at boot. All in one command  
 
- > `sudo systemctl enable --now docker`  
-6.  Let´s make sure everything is running ...
-> `sudo systemctl status docker `  
+   `sudo systemctl enable --now docker`  
+6. Let´s make sure everything is running ...
+  `sudo systemctl status docker `  
  
-> `sudo docker info`
+  `sudo docker info`
 
 ### Deployment of cloud agent 
 1. Make sure of the prerequisites to install the linux cloud agent 
