@@ -135,12 +135,12 @@ WantedBy=multi-user.target
    `sudo systemctl status omc_agent.service`  
    `sudo systemctl enable omc_agent.service`  
 
-   Reboot the system and check that your agent is back and running, also you can check in OMC > Administrator > Agent, if the cloud agent is      running.
+   Reboot the system and check that your agent is back and running, also you can check in _OMC > Administrator > Agent_, if the cloud agent is      running.
 
 ### Administration task: Monitor the linux host  
 1. To start monitoring we need to enable the licence
    In _OMC > Administration > Entity Configuration > Licensing_
-   check that the linux host and the agent are license to standart.
+   check that the linux host and the agent are license to standard.
    Now you should be able to see in _OMC > Monitoring_ the two new entities, linux host and cloud agent.  
 
 2. Enable log collection for linux host from selected sources.
