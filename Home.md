@@ -195,6 +195,6 @@ In OMC > Administration > Discovery > Add Entity
 
 ![](https://user-images.githubusercontent.com/4790863/97289900-1e4ce580-1848-11eb-8d1b-8f1d0a23a56e.jpg)
  
-
+![](https://user-images.githubusercontent.com/4790863/97289948-2dcc2e80-1848-11eb-8024-384351798332.jpg)
 
 
