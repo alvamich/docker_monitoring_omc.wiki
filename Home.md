@@ -198,6 +198,13 @@ To start monitoring a new entity, you will need to assign the license. OMC > Adm
 
 ![](https://user-images.githubusercontent.com/4790863/97289900-1e4ce580-1848-11eb-8d1b-8f1d0a23a56e.jpg)
  
-![](https://user-images.githubusercontent.com/4790863/97289948-2dcc2e80-1848-11eb-8024-384351798332.jpg)
+![](https://user-images.githubusercontent.com/4790863/97289948-2dcc2e80-1848-11eb-8024-384351798332.jpg)  
+
+## Conclusions  
+
+
+Remember to review the prerequisites, evaluate the type of Oracle Management agent that you need, download the agent, customize the response file, and define entities for monitoring analysis, and license your entities. Hope this blog help you to speed up your deployment, as well as OMC help you to eliminate multiple information silos in the infrastructure data and resolve issues faster. All these things are an issue as the time of developers and IT personal in general is one of the most valuable asset in an enterprise.
+
+The blog is opinion-based and do not reflect ideas, or points of view of any organization where I am potentialy affiliated with. The information maybe prone to errors and there could be absence of some key information, it is for informative purposes, not to be perceived as professional advice.
 
 
