@@ -9,30 +9,32 @@ Oracle managment cloud, it is addressing the need to troubleshoot an incident in
 So lets start from scratch, with Docker on OL7, yes, the hands on will be Oracle on Oracle on Oracle!
 
 ### Setting up Oracle Linux 7 and Docker Engine
-1. Checking OS version
-   After creation of compute instance, this is what i got:  
-
-  `cat /etc/oracle-release`     
-  _Oracle Linux Server release 7.8_ 
+ 1.  Checking OS version  
+     After creation of compute instance, this is what i got:  
+    
+     ``cat /etc/oracle-release``    
+   _Oracle Linux Server release 7.8_ 
+   
 
 2. Update Oracle Linux
 
-  `sudo yum update`
+   `sudo yum update`
 
 3. Enable your repo. (docker-engine is the package we want to install as some other versions conflict with this one)  
 
-  `sudo yum-config-manager --enable ol7_addons`
+   `sudo yum-config-manager --enable ol7_addons`
 
 4. Install your docker container  
-  `sudo yum install docker-engine docker-cli`
+   `sudo yum install docker-engine docker-cli`
 
 5.  Start your docker and enable it to start at boot. All in one command  
 
-   `sudo systemctl enable --now docker`  
-6. Let´s make sure everything is running ...
-  `sudo systemctl status docker `  
+    `sudo systemctl enable --now docker`  
+6. Let´s make sure everything is running ...  
+
+   `sudo systemctl status docker `  
  
-  `sudo docker info`
+   `sudo docker info`
 
 ### Deployment of cloud agent 
 1. Make sure of the prerequisites to install the linux cloud agent 
@@ -50,20 +52,20 @@ So lets start from scratch, with Docker on OL7, yes, the hands on will be Oracle
     Edit the response file with the information to connect with OMC - Information needed are Registration Key - Tenant_Name - OMC URL. Get the 
     connection details from the download agent page and in the registration key area.  
     
-``` Registration Parameters 
+   ``` Registration Parameters 
 
-TENANT_NAME=XXXXXXX
+   TENANT_NAME=XXXXXXX
 
-AGENT_REGISTRATION_KEY=XXXXXXXXXXX
+   AGENT_REGISTRATION_KEY=XXXXXXXXXXX
 
-AGENT_BASE_DIRECTORY=
+   AGENT_BASE_DIRECTORY=
 
-Communication Parameters 
+   Communication Parameters 
 
-OMC_URL=  https://omc-XXXXXXXXX.api.omc.ocp.oraclecloud.com/
+   OMC_URL=  https://omc-XXXXXXXXX.api.omc.ocp.oraclecloud.com/
 
-GATEWAY_HOST=
-```  
+   GATEWAY_HOST=
+   ```  
 5. Installing Cloud Agent  
 
    `./AgentInstall.sh`
@@ -125,22 +127,22 @@ RestartPreventExitStatus=1
 [Install]
 WantedBy=multi-user.target
 ```  
-In _/etc/systemd/system/_ create omc_agent.service file with the text content above.  
+   Copy the above text with your own properties and path in the _omc_agent.service_  
+   `sudo nano omc_agent.service`  
 
-`sudo nano omc_agent.service`  
+   Test your service and enable it.  
+   `sudo systemctl start omc_agent.service`  
+   `sudo systemctl status omc_agent.service`  
+   `sudo systemctl enable omc_agent.service`  
 
-Test your service and enable it.  
-`sudo systemctl start omc_agent.service`  
-`sudo systemctl status omc_agent.service`  
-`sudo systemctl enable omc_agent.service`  
-
-Reboot the system and check that your agent is back running also you can check in OMC > Administrator > Agent if the cloud agent is running.
+   Reboot the system and check that your agent is back and running, also you can check in OMC > Administrator > Agent, if the cloud agent is      running.
 
 ### Administration task: Monitor the linux host  
 1. To start monitoring we need to enable the licence
-   In `OMC > Administration > Entity Configuration > Licensing`
+   In _OMC > Administration > Entity Configuration > Licensing_
    check that the linux host and the agent are license to standart.
    Now you should be able to see in _OMC > Monitoring_ the two new entities, linux host and cloud agent.  
+
 2. Enable log collection for linux host from selected sources.
    In _OMC > Administration > Log Admin > Entities > New Association > Linux Host >_ select the logs you want to collect for OMC. 
    After the process there is a warning message indicating _"file not found"_ meaning the _"opc"_ user is not able to read the log path.  
@@ -154,22 +156,22 @@ Reboot the system and check that your agent is back running also you can check i
 After creating this file, I created another in /etc/docker called daemon.json
 There is conflicts if you want to apply this startup script in the daemon.json, the explanation can be found [Troubleshoot the daemon](https://docs.docker.com/config/daemon/#troubleshoot-conflicts-between-the-daemonjson-and-startup-scripts)  
 
-daemon.json  in /etc/docker
+   daemon.json  in /etc/docker
 ```
 {
         "hosts": ["fd://", "tcp://0.0.0.0:2375"]
 }
 ```
- docker.conf in /etc/systemd/system/docker.service.d
+   docker.conf in /etc/systemd/system/docker.service.d
 ```
 [Service]
 ExecStart=
 ExecStart=/usr/bin/dockerd
 ```  
 
-check that there is a new listening port 2375 - make sure you do not use a port that is being used.
+   check that there is a new listening port 2375 - make sure you do not use a port that is being used.
 
-```  
+ 
 reload and restart docker service  
 
 ``sudo systemctl daemon-reload``  
@@ -180,7 +182,7 @@ reload and restart docker service
 ``docker ps``   
 
 
-
+```
 sudo netstat -ltup
 Active Internet connections (only servers)
 Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name
