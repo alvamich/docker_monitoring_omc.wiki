@@ -8,8 +8,7 @@ Oracle management cloud, it is addressing the need to troubleshoot an incident i
 So let's start from scratch, with Docker on OL7, yes, the hands on will be Oracle on Oracle on Oracle!
 
 ### Setting up Oracle Linux 7 and Docker Engine
- 1.  Checking OS version  
-     After creation of compute instance, this is what i got:  
+ 1.  Checking OS version    
     
      ``cat /etc/oracle-release``    
    _Oracle Linux Server release 7.8_ 
@@ -39,7 +38,7 @@ So let's start from scratch, with Docker on OL7, yes, the hands on will be Oracl
 1. Make sure of the prerequisites to install the linux cloud agent 
    [Prerequisites Installing Agents](https://docs.oracle.com/en/cloud/paas/management-cloud/emaig/generic-prerequisites-deploying-oracle-management-cloud-agents.html)
 
-2. Download Agent
+2. Download Agent  
    From OMC > Administration > Agent > Download Agents > Linux Cloud Agent  
    copy the agent to your linux VM
 
@@ -103,7 +102,7 @@ Dispatched Work Encryption : ENABLED
 Agent is Running and Ready
 ```  
 
-7.  Creating a script so that the agent automatically start at startup. (This is for systemd OS, as for init Linux systems you can find script example in oracle documentation [init startup script](https://docs.oracle.com/en/cloud/paas/management-cloud/emaig/configure-automatic-restart-cloud-agent.html).
+7.  Creating a script so that the agent automatically starts at startup. (This is for systemd OS, as for init Linux systems you can find script example in oracle documentation [init startup script](https://docs.oracle.com/en/cloud/paas/management-cloud/emaig/configure-automatic-restart-cloud-agent.html).
 
     create a omc service file in the path _/etc/systemd/system/_ with the following text. (adjust to your own agent install path)
 ```
