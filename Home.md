@@ -4,8 +4,13 @@ Author: Marcos Alvarado
 Cloud Specialist Security and Manageability    
 October 2020
 
-Oracle management cloud, it is addressing the need to troubleshoot an incident in rapid time in an IT infrastructure, being able to monitor your performance from different perspectives, if you are a developer, a sys admin or maybe focus on IT governance, OMC could be just what you are looking for to address some specific needs in your use case dealing with complex heterogenous and hybrid environments.
-So let's start from scratch, with Docker on OL7, yes, the hands on will be Oracle on Oracle on Oracle!
+Oracle management cloud, it is addressing the need to troubleshoot an incident in rapid
+time in an IT infrastructure, being able to monitor your performance from different
+perspectives, if you are a developer, a sys admin or maybe focus on IT governance,
+OMC could be just what you are looking for to address some specific needs in your use
+case dealing with complex heterogeneous and hybrid environments. So let's start from
+scratch, with Docker on OL7, yes, the hands on will be Oracle on Oracle on Oracle!
+
 
 ### Setting up Oracle Linux 7 and Docker Engine
  1.  Checking OS version    
@@ -203,8 +208,8 @@ To start monitoring a new entity, you will need to assign the license. OMC > Adm
 ## Conclusions  
 
 
-Remember to review the prerequisites, evaluate the type of Oracle Management agent that you need, download the agent, customize the response file, and define entities for monitoring analysis, and license your entities. Hope this blog help you to speed up your deployment, as well as OMC help you to eliminate multiple information silos in the infrastructure data and resolve issues faster. All these things are an issue as the time of developers and IT personal in general is one of the most valuable asset in an enterprise.
+Remember to review the prerequisites, evaluate the type of Oracle Management agent that you need, download the agent, customize the response file, and define entities for monitoring analysis, and license your entities. Hope this blog helps you to speed up your deployment, as well as OMC helps you to eliminate multiple information silos in the infrastructure data and resolve issues faster. All these things are an issue as the time of developers and IT personnel in general is one of the most valuable assets in an enterprise.
+The blog is opinion-based and does not reflect ideas, or points of view of any organization where I am potentially affiliated with. The information may be prone to errors and there could be absence of some key information, it is for informative purposes, not to be perceived as professional advice.
 
-The blog is opinion-based and do not reflect ideas, or points of view of any organization where I am potentialy affiliated with. The information maybe prone to errors and there could be absence of some key information, it is for informative purposes, not to be perceived as professional advice.
 
 
