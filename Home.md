@@ -1,6 +1,6 @@
 # Monitor Docker with Oracle Management Cloud 
 
-Author: Marcos Alvarado  
+Published: Marcos Alvarado  
 Cloud Specialist Security and Manageability    
 October 2020
 
